@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" class="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Mukul &amp; Nikita – Wedding Invitation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #6e1a37;
+            --deep: #4a1024;
+            --rose: #b83a5a;
+            --gold: #b8862b;
+            --gold2: #e2b84f;
+            --cream: #fff8ef;
+            --ink: #4d1627
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        html.en .hi,
+        html.hi .en {
+            display: none
+        }
+
+        .hi {
+            font-family: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif
+        }
+
+        /* ---------- background ---------- */
+        #bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: linear-gradient(135deg, #fff8ef, #ffeae4, #fff3d6, #ffe3ea);
+            background-size: 300% 300%;
+            animation: flow 18s ease infinite
+        }
+
+        @keyframes flow {
+            50% {
+                background-position: 100% 100%
+            }
+        }
+
+        #mandala {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            width: 130vmax;
+            height: 130vmax;
+            margin: -65vmax 0 0 -65vmax;
+            z-index: -2;
+            opacity: .1;
+            animation: spin 180s linear infinite;
+            background: repeating-conic-gradient(var(--gold) 0 2deg, transparent 2deg 12deg);
+            -webkit-mask: radial-gradient(circle, #000 0 8%, transparent 8.5% 14%, #000 14.5% 15.5%, transparent 16% 26%, #000 26.5% 28%, transparent 28.5% 40%, #000 40.5% 42%, transparent 42.5%);
+            mask: radial-gradient(circle, #000 0 8%, transparent 8.5% 14%, #000 14.5% 15.5%, transparent 16% 26%, #000 26.5% 28%, transparent 28.5% 40%, #000 40.5% 42%, transparent 42.5%)
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        #fx {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            overflow: hidden
+        }
+
+        .petal {
+            position: absolute;
+            top: -30px;
+            width: 14px;
+            height: 18px;
+            border-radius: 100% 0 100% 0;
+            opacity: .85;
+            animation: fall linear infinite
+        }
+
+        @keyframes fall {
+            to {
+                transform: translate(var(--dx), 112vh) rotate(900deg)
+            }
+        }
+
+        .spark {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--gold2);
+            transform: rotate(45deg);
+            animation: tw 3s ease-in-out infinite
+        }
+
+        @keyframes tw {
+
+            0%,
+            100% {
+                opacity: 0;
+                scale: .2
+            }
+
+            50% {
+                opacity: 1;
+                scale: 1.2
+            }
+        }
+
+        /* ---------- lotus ---------- */
+        .ico {
+            display: block;
+            margin: 0 auto;
+            color: var(--gold);
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .ico.lotus {
+            width: 78px;
+            height: 78px;
+            filter: drop-shadow(0 3px 8px rgba(184, 134, 43, .35))
+        }
+
+        .rule {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 14px auto;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 6px
+        }
+
+        .rule::before,
+        .rule::after {
+            content: "";
+            height: 1px;
+            width: 70px;
+            background: linear-gradient(90deg, transparent, var(--gold2))
+        }
+
+        .rule::after {
+            transform: scaleX(-1)
+        }
+
+        /* ---------- gate ---------- */
+        #gate {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .door {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50.5%;
+            transition: transform 1.6s cubic-bezier(.7, 0, .2, 1);
+            background: radial-gradient(circle at 1px 1px, rgba(255, 225, 150, .3) 1.5px, transparent 2px) 0 0/22px 22px, linear-gradient(160deg, #98284a, #6e1a37 60%, #4a1024);
+            border: 6px double var(--gold2)
+        }
+
+        .door.l {
+            left: 0;
+            border-right-width: 3px
+        }
+
+        .door.r {
+            right: 0;
+            border-left-width: 3px
+        }
+
+        #gate.go .l {
+            transform: translateX(-102%)
+        }
+
+        #gate.go .r {
+            transform: translateX(102%)
+        }
+
+        #gc {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 20px;
+            color: #fff3d6;
+            transition: opacity .6s
+        }
+
+        #gate.go #gc {
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .arch {
+            width: 170px;
+            height: 200px;
+            border: 3px solid var(--gold2);
+            border-radius: 85px 85px 8px 8px;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle, rgba(255, 225, 150, .25), transparent 70%);
+            box-shadow: 0 0 40px rgba(226, 184, 79, .5);
+            animation: glow 3s infinite
+        }
+
+        @keyframes glow {
+            50% {
+                box-shadow: 0 0 70px rgba(226, 184, 79, .9)
+            }
+        }
+
+        .arch b {
+            font: 400 58px 'Great Vibes', cursive;
+            color: var(--gold2)
+        }
+
+        .gname {
+            font: 400 clamp(38px, 10vw, 60px)/1.1 'Great Vibes', cursive;
+            color: #ffe9a8
+        }
+
+        html.hi .gname {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: clamp(28px, 8vw, 42px)
+        }
+
+        .btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 8px
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            color: var(--maroon);
+            background: linear-gradient(135deg, #fff1b8, #e2b84f);
+            border: 0;
+            border-radius: 40px;
+            padding: 12px 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+            transition: transform .2s
+        }
+
+        button:hover {
+            transform: scale(1.06)
+        }
+
+        /* ---------- Clean Cinematic Horizontal Slide Deck ---------- */
+        main {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            opacity: 0;
+            transition: opacity 1s .5s;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        main.show {
+            opacity: 1
+        }
+
+        section.slide {
+            position: absolute;
+            width: min(720px, 92vw);
+            max-height: 92vh;
+            overflow: hidden;
+            padding: 32px 24px;
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(184, 134, 43, .65);
+            outline: 1px solid rgba(184, 134, 43, .35);
+            outline-offset: -9px;
+            box-shadow: 0 18px 50px rgba(110, 26, 55, .14);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(85px) scale(0.95);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+        }
+
+        section.slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0) scale(1);
+            z-index: 2;
+        }
+
+        section.slide.prev {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-85px) scale(0.95);
+            z-index: 1;
+        }
+
+        section::before,
+        section::after {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--gold)
+        }
+
+        section::before {
+            top: -1px;
+            left: -1px;
+            border-right: 0;
+            border-bottom: 0
+        }
+
+        section::after {
+            bottom: -1px;
+            right: -1px;
+            border-left: 0;
+            border-top: 0
+        }
+
+        .gold {
+            background: linear-gradient(90deg, #8a5f14, #e2b84f, #8a5f14, #e2b84f);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 6s linear infinite
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center
+            }
+        }
+
+        h1 {
+            font: 400 clamp(42px, 10vw, 72px)/1.12 'Great Vibes', 'Tiro Devanagari Hindi', cursive
+        }
+
+        html.hi h1 {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: clamp(30px, 7.5vw, 50px)
+        }
+
+        h2 {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--maroon);
+            margin-bottom: 8px
+        }
+
+        .venue-label {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 4px
+        }
+
+        .small {
+            font-size: 15px;
+            letter-spacing: 1px;
+            opacity: .85
+        }
+
+        .amp {
+            font: 46px 'Great Vibes', cursive;
+            color: var(--rose);
+            display: block;
+            line-height: 1
+        }
+
+        .sub-nick {
+            display: block;
+            font-size: clamp(18px, 3.8vw, 24px);
+            font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', serif;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--rose)
+        }
+
+        .lead {
+            line-height: 1.6;
+            font-style: italic;
+            max-width: 34em;
+            margin: 14px auto 0
+        }
+
+        .couple-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+            text-align: center
+        }
+
+        .family-card {
+            padding: 18px 14px;
+            border: 1px solid rgba(184, 134, 43, .35);
+            border-radius: 14px;
+            background: rgba(255, 248, 239, .75)
+        }
+
+        .family-card .name {
+            font-size: 27px;
+            font-weight: 700;
+            line-height: 1.15
+        }
+
+        .family-card .clan {
+            margin-top: 8px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--maroon);
+            font-weight: 700
+        }
+
+        .family-card .parents {
+            margin-top: 6px;
+            line-height: 1.5;
+            font-size: 16px
+        }
+
+        .ev {
+            display: grid;
+            gap: 0;
+            margin-top: 14px;
+            text-align: left
+        }
+
+        .ev>div {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 14px 4px;
+            border-top: 1px solid rgba(184, 134, 43, .4)
+        }
+
+        .ev>div:last-child {
+            border-bottom: 1px solid rgba(184, 134, 43, .4)
+        }
+
+        .ev .dt {
+            text-align: center;
+            line-height: 1;
+            color: var(--maroon)
+        }
+
+        .ev .dt strong {
+            display: block;
+            font-size: 36px;
+            font-weight: 700
+        }
+
+        .ev .dt small {
+            font-size: 13px;
+            letter-spacing: 1px
+        }
+
+        .ev b {
+            display: block;
+            color: var(--rose);
+            font-size: 20px;
+            margin-bottom: 2px
+        }
+
+        .ev .main {
+            background: linear-gradient(90deg, rgba(226, 184, 79, .18), transparent);
+            border-left: 3px solid var(--gold2);
+            padding-left: 12px
+        }
+
+        #cd {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap
+        }
+
+        #cd div {
+            min-width: 66px;
+            padding: 10px 6px;
+            border-radius: 12px;
+            background: linear-gradient(160deg, #98284a, #6e1a37);
+            color: #ffe9a8
+        }
+
+        #cd b {
+            display: block;
+            font-size: 25px
+        }
+
+        #cd span {
+            font-size: 12px;
+            letter-spacing: 1px
+        }
+
+        a.map {
+            display: inline-block;
+            color: var(--maroon);
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 7px 18px;
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            transition: .25s
+        }
+
+        a.map:hover {
+            background: var(--maroon);
+            color: #ffe9a8
+        }
+
+        .closing-box {
+            margin-top: 14px;
+            padding-top: 2px
+        }
+
+        .closing-note {
+            font-size: clamp(20px, 3.8vw, 26px);
+            font-style: italic;
+            line-height: 1.35
+        }
+
+        .families-line {
+            margin-top: 8px;
+            line-height: 1.5;
+            font-size: 18px;
+            color: var(--maroon)
+        }
+    </style>
+</head>
+
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="lotus" viewBox="0 0 64 64">
+            <path d="M32 52C24 44 24 28 32 16c8 12 8 28 0 36z" fill="currentColor" fill-opacity=".2" />
+            <path d="M32 52C18 51 8 41 10 27c11 1 20 9 22 25z" fill="currentColor" fill-opacity=".12" />
+            <path d="M32 52c14-1 24-11 22-25-11 1-20 9-22 25z" fill="currentColor" fill-opacity=".12" />
+            <path d="M10 56h44" />
+        </symbol>
+    </svg>
+
+    <div id="bg"></div>
+    <div id="mandala"></div>
+    <div id="fx"></div>
+    <audio id="song" src="Song.mp3" loop preload="auto"></audio>
+
+    <div id="gate">
+        <div class="door l"></div>
+        <div class="door r"></div>
+        <div id="gc">
+            <div class="small" style="color:#ffe9a8">॥ श्री गणेशाय नमः ॥</div>
+            <div class="arch"><b>M &amp; N</b></div>
+            <div class="gname"><span class="en">Mukul &amp; Nikita</span><span class="hi">मुकुल &amp;
+                    निकिता</span></div>
+            <div style="letter-spacing:3px">
+                <span class="en">CORDIALLY INVITE YOU TO THEIR WEDDING</span>
+                <span class="hi">आपको विवाह एवं स्नेह मिलन में सादर आमंत्रित करते हैं</span>
+            </div>
+            <div class="btns">
+                <button data-l="en">Open in English ♪</button>
+                <button data-l="hi">हिंदी में खोलें ♪</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+        <!-- Slide 1 -->
+        <section class="slide active">
+            <p class="small">॥ श्री गणेशाय नमः ॥</p>
+            <p class="small hi" style="margin-top:6px">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको,
+                ब्रह्मा, विष्णु, महेश॥</p>
+            <svg class="ico lotus" style="margin-top:12px">
+                <use href="#lotus" />
+            </svg>
+            <h2 style="margin-top:8px">
+                <span class="en">Together With Their Families</span>
+                <span class="hi">परिवारों के स्नेह एवं आशीर्वाद सहित</span>
+            </h2>
+            <h1 class="gold" style="margin-top:4px">
+                <span class="en">Mukul</span>
+                <span class="hi">मुकुल</span>
+                <span class="amp">&amp;</span>
+                <span class="en">Nikita</span>
+                <span class="hi">निकिता</span>
+            </h1>
+            <p class="lead">
+                <span class="en">With the blessings of our elders and the warmth of our families, we joyfully invite you
+                    to share in their wedding and reception.</span>
+                <span class="hi">बड़ों के आशीर्वाद और परिवारों के स्नेह के साथ, हम इस पावन विवाह और स्नेह मिलन में आपकी
+                    गरिमामयी उपस्थिति की कामना करते हैं।</span>
+            </p>
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide">
+            <h2><span class="en">Chauhan &amp; Singh Families</span><span class="hi">चौहान और सिंह परिवार</span></h2>
+            <div class="rule">✦</div>
+            <div class="couple-grid">
+                <div class="family-card">
+                    <div class="name gold"><span class="en">Mukul</span><span class="hi">चि.कां.
+                           मुकुल </span></div>
+                    <div class="clan"><span class="en">Chauhan Family</span><span class="hi">चौहान परिवार</span></div>
+                    <p class="parents">
+                        <span class="en">Son of Late Smt. Manju Devi &amp; <br>Shri Yashpal Singh<br>Bijnor
+                            (U.P)</span>
+                        <span class="hi">सुपुत्र स्वर्गीय श्रीमती मंजू देवी और श्री यशपाल सिंह<br>बिजनौर (उ. प्र.)</span>
+                    </p>
+                </div>
+
+                <div class="family-card">
+                    <div class="name gold"><span class="en">Nikita</span><span class="hi">आयु.
+                            निकिता</span></div>
+                    <div class="clan"><span class="en">Singh Family</span><span class="hi">सिंह परिवार</span></div>
+                    <p class="parents">
+                        <span class="en">Daughter of Smt. Sushila Singh &amp; <br>Shri Mangal Singh<br>Varanasi</span>
+                        <span class="hi">सुपुत्री श्रीमती सुशीला सिंह और श्री मंगल सिंह<br>वाराणसी</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide">
+            <h2><span class="en">Wedding</span><span class="hi">विवाह मिलन</span></h2>
+            <div class="ev">
+                <div>
+                    <div class="dt"><strong>18</strong><small><span class="en">JAN</span><span
+                                class="hi">जनवरी</span></small></div>
+                    <div class="main">
+                        <b><span class="en">Mandha Ceremony</span><span class="hi">मंढ़ा संस्कार</span></b>
+                        <span class="en">Monday · 4:00 PM onwards <br>Rajput Palace, Fazlabad Parmanandpur, Bijnor (U.P.)</span>
+                        <span class="hi">सोमवार · रात्रि 4:00 बजे से <br>राजपूत महल, फजलाबाद परमानंदपुर, बिजनोर (उ.प्र.)
+                            (उ.प्र.)</span>
+                    </div>
+                </div>
+                <!--Baraat Departure-->
+                <div>
+                    <div class="dt"><strong>18</strong><small><span class="en">JAN</span><span
+                                class="hi">जनवरी</span></small></div>
+                    <div class="main">
+                        <b><span class="en">Baraat Departure</span><span class="hi">बारात प्रस्थान</span></b>
+                        <span class="en">Monday · 6:00 PM onwards </span>
+                        <span class="hi">सोमवार · रात्रि 6:00 बजे से </span>
+                    </div>
+                </div>
+
+                <!--Wedding Ceremony-->
+                <div>
+                    <div class="dt"><strong>18</strong><small><span class="en">JAN</span><span
+                                class="hi">जनवरी</span></small></div>
+                    <div class="main">
+                        <b><span class="en">Wedding Ceremony</span><span class="hi">विवाह संस्कार</span></b>
+                        <span class="en">Monday · 8:00 PM onwards <br>Rajput Palace, Fazlabad Parmanandpur, Bijnor (U.P.)</span>
+                        <span class="hi">सोमवार · रात्रि 8:00 बजे से <br>राजपूत महल, फजलाबाद परमानंदपुर, बिजनोर (उ.प्र.) </span>
+                    </div>
+                </div>
+
+                <!--Bride and Groom Arrival-->
+                <div>
+                    <div class="dt"><strong>19</strong><small><span class="en">JAN</span><span
+                                class="hi">जनवरी</span></small></div>
+                    <div class="main">
+                        <b><span class="en">Bride &amp; Groom Arrival</span><span class="hi">वर-वधू आगमन</span></b>
+                        <span class="en">Tuesday: Amrit Vela (Early Morning)</span>
+                        <span class="hi">मंगलवार: अमृत वेला (प्रातःकाल)</span>
+                    </div>
+                </div>
+            </div>
+            <div id="cd"></div>
+            <p class="small" style="margin-top:8px">
+                <span class="en">counting down to the wedding evening</span>
+                <span class="hi">विवाह संध्या की प्रतीक्षा में</span>
+            </p>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide">
+            <h2><span class="en">Venues</span><span class="hi">विवाह स्थल</span></h2>
+            <p class="venue-label"><span class="en">Wedding Ceremony</span><span class="hi">विवाह
+                    संस्कार</span></p>
+            <p style="line-height:1.45">
+                <b class="gold" style="font-size:24px"><span class="en">Rajput Palace</span><span class="hi">राजपूत महल</span></b><br>
+                <span class="en">Fazlabad Parmanandpur, Bijnor (U.P.) · 18 Jan 2027 · 6:00 PM onwards</span>
+                <span class="hi">फजलाबाद परमानंदपुर, बिजनोर (उ.प्र.) · 18 जनवरी 2027 · रात्रि 6:00 बजे से</span>
+            </p>
+            <p style="margin-top:8px">
+                <a class="map" target="_blank" rel="noopener"
+                    href="https://maps.app.goo.gl/1qaPFAzqexiKhpAg7">📍 <span
+                        class="en">Wedding Venue Map</span><span class="hi">विवाह स्थल का नक्शा</span></a>
+            </p>
+            <div class="closing-box">
+                <div class="rule">✦</div>
+                <p class="closing-note gold"><span class="en">We await your gracious presence…</span><span class="hi">हम
+                        आपकी प्रतीक्षा में…</span></p>
+                <p class="families-line">
+                    <span class="en">Warmly, <strong>Chauhan Family</strong> &amp; <strong>Singh Family</strong></span>
+                    <span class="hi">स्नेह सहित — <strong>चौहान परिवार</strong> एवं <strong>सिंह परिवार</strong></span>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const VOLUME = 0.85;
+        const AUTO_SLIDE_MS = 6500;
+
+        const $ = s => document.querySelector(s), R = Math.random, fx = $('#fx'), H = document.documentElement, song = $('#song');
+        song.volume = VOLUME;
+
+        const colors = ['#ffb74d', '#ff8a65', '#f48fb1', '#ffd54f', '#ec407a'];
+        function petal(once) {
+            const p = document.createElement('i'); p.className = 'petal';
+            p.style.cssText = `left:${R() * 100}%;background:radial-gradient(circle at 30% 30%,#fff3,${colors[Math.floor(R() * 5)]});--dx:${(R() - .5) * 260}px;animation-duration:${7 + R() * 8}s;animation-delay:${once ? 0 : -R() * 14}s${once ? ';animation-iteration-count:1' : ''}`;
+            fx.append(p); if (once) setTimeout(() => p.remove(), 16000)
+        }
+        for (let i = 0; i < 20; i++) petal();
+        for (let i = 0; i < 18; i++) {
+            const s = document.createElement('i'); s.className = 'spark';
+            s.style.cssText = `left:${R() * 100}%;top:${R() * 100}%;animation-delay:${R() * 3}s;animation-duration:${2 + R() * 3}s`;
+            fx.append(s)
+        }
+
+        function setLang(l) { H.className = l; tick() }
+
+        function tick() {
+            let d = new Date('2027-01-18T20:00:00+05:30') - Date.now(); if (d < 0) d = 0;
+            const hi = H.classList.contains('hi'), l = hi ? ['दिन', 'घंटे', 'मिनट', 'सेकंड'] : ['Days', 'Hours', 'Mins', 'Secs'],
+                v = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60];
+            $('#cd').innerHTML = v.map((n, i) => `<div><b>${n}</b><span>${l[i]}</span></div>`).join('')
+        }
+        tick(); setInterval(tick, 1000);
+
+        let playing = false;
+        function startMusicInstant() {
+            if (playing) return;
+            song.volume = VOLUME;
+            song.play().then(() => { playing = true; }).catch(() => { playing = false; });
+        }
+
+        ['pointerdown', 'touchstart', 'click'].forEach(evt => {
+            document.addEventListener(evt, startMusicInstant, { once: true });
+        });
+
+        const slides = [...document.querySelectorAll('section.slide')];
+        let cur = 0, autoTimer = null, started = false;
+
+        function goSlide(idx) {
+            cur = (idx + slides.length) % slides.length;
+            slides.forEach((s, i) => {
+                s.classList.remove('active', 'prev');
+                if (i === cur) s.classList.add('active');
+                else if (i < cur) s.classList.add('prev');
+            });
+        }
+
+        function startAuto() {
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => goSlide(cur + 1), AUTO_SLIDE_MS);
+        }
+
+        $('#main').addEventListener('click', e => {
+            if (!started || e.target.closest('a, button')) return;
+            goSlide(cur + 1);
+            startAuto();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (!started) return;
+            if (e.key === 'ArrowRight' || e.key === ' ') { goSlide(cur + 1); startAuto(); }
+            if (e.key === 'ArrowLeft') { goSlide(cur - 1); startAuto(); }
+        });
+
+        document.querySelectorAll('#gc button').forEach(b => b.onclick = () => {
+            setLang(b.dataset.l);
+            startMusicInstant();
+            $('#gate').classList.add('go');
+            $('#main').classList.add('show');
+            for (let i = 0; i < 40; i++) setTimeout(() => petal(true), i * 70);
+            setTimeout(() => {
+                $('#gate').remove();
+                started = true;
+                startAuto();
+            }, 1800);
+        });
+    </script>
+
+</body>
+
+</html>
